@@ -13,3 +13,7 @@ help, and the privacy policy. Served by GitHub Pages from `docs/`.
 
 When the app's grown-ups exit changes (the labelled "Grown-ups" button in 1.0.2), update `content/help.html` and
 `content/guides/lock-iphone-to-one-app-for-toddlers.html`, which describe the small lock in the corner.
+
+Parent reviews go in `content/reviews.json` as `[{"quote": "...", "name": "Priya", "detail": "mum of a 14-month-old", "stars": 5}]`.
+The "What parents say" section on the home page appears only when the list has entries. Use only real quotes from
+parents who agreed to be quoted, word for word.

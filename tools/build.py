@@ -159,7 +159,7 @@ def bar(p):
   <nav aria-label="Main">
     <a href="/guides/"{cur('/guides/')}>Guides</a>
     <a href="/help/"{cur('/help/')}>Help</a>
-    <a class="get" href="{store_url('web-nav')}">Get the app</a>
+    <a class="get" href="{store_url('web-nav')}">{APPLE_SVG}Get the app</a>
   </nav>
 </header>"""
 
@@ -187,6 +187,7 @@ def cta_box(ct):
   <div><strong>Peekaboo: Baby Play</strong>
   <p>Tap a window and an animal, or someone from your own family, pops out to say “Peekaboo!” Free, no ads, nothing collected.</p></div>
   {store_button(ct)}
+  <img class="cta-shot" src="/img/screen-2.jpg" width="600" height="1304" loading="lazy" alt="Family photos peeking out of the windows in Peekaboo">
 </div>"""
 
 
@@ -221,9 +222,28 @@ def guide_cards(guides, exclude=None, ct=None):
     return '<ul class="cards">' + "".join(items) + "</ul>"
 
 
+def reviews_section():
+    """Real parent reviews from content/reviews.json. Shows nothing until there is at least one.
+
+    Only quotes from real parents who agreed to be quoted, word for word (light trims marked with …).
+    """
+    f = CONTENT / "reviews.json"
+    items = json.loads(f.read_text()) if f.exists() else []
+    if not items:
+        return ""
+    cards = "".join(
+        f'<li><figure class="review"><div class="stars" aria-label="{r.get("stars", 5)} out of 5 stars">{"★" * r.get("stars", 5)}</div>'
+        f'<blockquote>“{e(r["quote"])}”</blockquote><figcaption>{e(r["name"])}{", " + e(r["detail"]) if r.get("detail") else ""}</figcaption></figure></li>'
+        for r in items)
+    return (f'<section class="sec reviews" aria-labelledby="reviews-title"><div class="wrap">'
+            f'<p class="eyebrow">From parents</p><h2 class="h2" id="reviews-title">What parents say</h2>'
+            f'<ul class="review-grid">{cards}</ul></div></section>')
+
+
 def render(p, guides):
     body = p["body"]
     body = body.replace("{{GUIDE_CARDS}}", guide_cards(guides))
+    body = body.replace("{{REVIEWS}}", reviews_section())
     body = re.sub(r"\{\{STORE:([\w-]+)\}\}", lambda m: store_button(m.group(1)), body)
     if p.get("faq"):
         faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
