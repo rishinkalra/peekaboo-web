@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peekaboo.rishinkalra.com/sitemap.xml
